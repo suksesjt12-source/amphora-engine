@@ -21,7 +21,7 @@ sources:
 - kind: git
   url: https://github.com/suksesjt12-source/wrapper-bionic.git
   track: main
-  ref: 36fd928dd21f803640353ed1ec24afbc358abd16
+  ref: d187adcb239f7da91d25dc9e06d20b6b5e727ed7
   checkout-submodules: false
 - kind: local
   path: scripts/wrapper.sh
@@ -34,7 +34,7 @@ environment:
   INSTALL_ROOT: "%{install-root}"
   JOBS: "%{max-jobs}"
   # Checked against the git source ref by ci/lint/check-pins.py.
-  WRAPPER_COMMIT: 36fd928dd21f803640353ed1ec24afbc358abd16
+  WRAPPER_COMMIT: d187adcb239f7da91d25dc9e06d20b6b5e727ed7
 
 environment-nocache:
 - JOBS
