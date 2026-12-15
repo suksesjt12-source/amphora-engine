@@ -36,7 +36,8 @@ unset CC CXX AR RANLIB NM STRIP CFLAGS CXXFLAGS CPPFLAGS LDFLAGS
 # Proton's CFLAGS and its per-architecture flags (Makefile.in).
 cflags="-O2 -fwrapv -fno-strict-aliasing -ffunction-sections -fdata-sections -fno-omit-frame-pointer"
 i386_flags="-mstackrealign -march=nocona -mtune=core-avx2 -mfpmath=sse"
-arm64ec_flags="-march=armv8.2-a -mtune=cortex-x3"
+# Helio G100 performance cores are Cortex-A76; keep the ISA baseline generic enough for other ARMv8.2 devices.
+arm64ec_flags="-march=armv8.2-a -mtune=cortex-a76"
 
 case "$project" in
   dxvk)
