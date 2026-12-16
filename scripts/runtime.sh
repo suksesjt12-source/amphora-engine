@@ -92,6 +92,7 @@ cp "$FOSSILIZE_ROOT/bin/fossilize-replay" "$STAGE/bin/fossilize-replay"
 # The SDK points FEX_APP_CONFIG_LOCATION here; per-game values go in FEX_APP_CONFIG.
 # AppOverrides disables X87ReducedPrecision only for installers (Inno Setup's *.tmp
 # child processes and setup/unins/install executables) so games keep full speed.
+FEX_MAX_INST=5000
 mkdir -p "$STAGE/share/fex-emu"
 cat > "$STAGE/share/fex-emu/Config.json" <<JSON
 {
@@ -375,7 +376,6 @@ commit12="$(printf '%s' "$WINE_COMMIT" | cut -c1-12)"
 : "${FOSSILIZE_COMMIT:?amphora-fossilize.env has no FOSSILIZE_COMMIT}" "${FOSSILIZE_PATCHES:?amphora-fossilize.env has no FOSSILIZE_PATCHES}"
 # shellcheck source=/dev/null
 . "$FONTS_ROOT/amphora-fonts.env"
-FEX_MAX_INST=5000
 : "${FONTS_VERSION:?amphora-fonts.env has no FONTS_VERSION}" "${FONTS_HASH:?amphora-fonts.env has no FONTS_HASH}"
 # shellcheck source=/dev/null
 . "$FONTS_ROOT/amphora-cjk-fonts.env"
