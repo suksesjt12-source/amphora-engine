@@ -93,7 +93,7 @@ cp "$FOSSILIZE_ROOT/bin/fossilize-replay" "$STAGE/bin/fossilize-replay"
 # AppOverrides disables X87ReducedPrecision only for installers (Inno Setup's *.tmp
 # child processes and setup/unins/install executables) so games keep full speed.
 mkdir -p "$STAGE/share/fex-emu"
-cat > "$STAGE/share/fex-emu/Config.json" <<'JSON'
+cat > "$STAGE/share/fex-emu/Config.json" <<JSON
 {
     "Config": {
         "ProfileStats": "0",
