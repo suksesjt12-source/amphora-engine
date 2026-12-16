@@ -26,9 +26,9 @@ jobs:
 
       - name: Download published runtime metadata
         env:
-          GH_TOKEN: ${ github.token ${
-          GH_REPO: ${ github.repository ${
-          RELEASE_TAG: ${ github.event.release.tag_name || inputs.tag ${
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
           set -euo pipefail
           test -n "$RELEASE_TAG"
@@ -38,10 +38,10 @@ jobs:
 
       - name: Update the LauncherZ Amphora SDK recipe
         env:
-          AMPHORA_PR_TOKEN: ${ secrets.LAUNCHERZ_SDK_TOKEN ${
-          ENGINE_REPO: ${ github.repository ${
-          ENGINE_SHA: ${ github.sha ${
-          ENGINE_RUN_ID: ${ github.run_id ${
+          AMPHORA_PR_TOKEN: ${{ secrets.LAUNCHERZ_SDK_TOKEN }}
+          ENGINE_REPO: ${{ github.repository }}
+          ENGINE_SHA: ${{ github.sha }}
+          ENGINE_RUN_ID: ${{ github.run_id }}
         run: |
           set -euo pipefail
           if [ -z "$AMPHORA_PR_TOKEN" ]; then
