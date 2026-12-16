@@ -1,6 +1,6 @@
 --- a/server/fsync.c
 +++ b/server/fsync.c
-@@ -70,13 +70,27 @@
+@@ -70,13 +70,25 @@
  int fsync_check_support(void)
  {
  #if defined(__ANDROID__)
