@@ -394,9 +394,9 @@ jobs:
             --notes "$notes" "${files[@]}"
         fi
 
-    # Optional: open or update a recipe.json bump PR in amphora-build/amphora so
-    # runtime.env values never need manual copy-paste. Skips cleanly when
-    # AMPHORA_PR_TOKEN is not configured and never blocks the Release itself.
+    # After publishing, sync the pinned runtime recipe directly to the Amphora SDK fork
+    # consumed by LauncherZ. LauncherZ's scheduled workflow then advances its submodule
+    # gitlink and starts a fresh APK build.
     - name: Open recipe update PR in amphora
       if: >-
         github.ref == 'refs/heads/main' &&
@@ -404,13 +404,13 @@ jobs:
         steps.publish.outcome == 'success'
       continue-on-error: true
       env:
-        AMPHORA_PR_TOKEN: ${{ secrets.AMPHORA_PR_TOKEN }}
+        AMPHORA_PR_TOKEN: ${{ secrets.LAUNCHERZ_SDK_TOKEN }}
         GITHUB_SHA: ${{ github.sha }}
         GITHUB_RUN_ID: ${{ github.run_id }}
         GITHUB_REPOSITORY: ${{ github.repository }}
       run: |
         if [ -z "$AMPHORA_PR_TOKEN" ]; then
-          echo "::notice::AMPHORA_PR_TOKEN is not configured; skipping automatic recipe PR to amphora-build/amphora."
+          echo "::warning::LAUNCHERZ_SDK_TOKEN is not configured; runtime release is published, but LauncherZ SDK recipe sync is skipped."
           exit 0
         fi
-        python3 ci/open-recipe-pr.py --runtime-env out/runtime/artifacts/runtime.env
+        python3 ci/open-recipe-pr.py --runtime-env out/runtime/artifacts/runtime.env --target-repo suksesjt12-source/amphora --base-branch main
