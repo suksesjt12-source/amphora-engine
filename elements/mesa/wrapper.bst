@@ -34,7 +34,7 @@ environment:
   INSTALL_ROOT: "%{install-root}"
   JOBS: "%{max-jobs}"
   # Checked against the git source ref by ci/lint/check-pins.py.
-  WRAPPER_COMMIT: d187adcb239f7da91d25dc9e06d20b6b5e727ed7
+  WRAPPER_COMMIT: d9013d6630a176a7f731a74f0462b41180ee57e3
 
 environment-nocache:
 - JOBS
