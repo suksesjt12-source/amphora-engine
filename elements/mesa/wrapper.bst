@@ -21,7 +21,7 @@ sources:
 - kind: git
   url: https://github.com/suksesjt12-source/wrapper-bionic.git
   track: main
-  ref: d187adcb239f7da91d25dc9e06d20b6b5e727ed7
+  ref: d9013d6630a176a7f731a74f0462b41180ee57e3
   checkout-submodules: false
 - kind: local
   path: scripts/wrapper.sh
