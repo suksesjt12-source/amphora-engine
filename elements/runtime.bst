@@ -73,6 +73,8 @@ environment:
   # so the build cannot ask). ci/lint/check-pins.py enforces it.
   WINE_COMMIT: a780ff92860300953636fa23059f17ed0ba161a9
   WINE_UPSTREAM_TAG: experimental-11.0-20261123b
+  # Bump when the local Android Wine patch stack changes; runtime releases are immutable.
+  WINE_PATCHSET: android-fsync-probe1
   GSTREAMER_VERSION: "1.26.1"
   FFMPEG_VERSION: "7.1.1"
 
