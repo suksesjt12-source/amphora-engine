@@ -73,6 +73,7 @@ environment:
   # so the build cannot ask). ci/lint/check-pins.py enforces it.
   WINE_COMMIT: 4fa0390a42536baa35c53a342203187696cb3cfc
   WINE_UPSTREAM_TAG: experimental-11.0-20261123b
+  WINE_TRACK: exp/borderless-game-window
   # Bump when the local Android Wine patch stack changes; runtime releases are immutable.
   WINE_PATCHSET: android-borderless-window1
   GSTREAMER_VERSION: "1.26.1"
