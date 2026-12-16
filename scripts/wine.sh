@@ -282,10 +282,26 @@ configure_all() {
   )
 }
 
+apply_android_fsync_probe_patch() {
+  local patch_file=/opt/amphora/scripts/wine-fsync-probe.patch
+  # BuildStream workspaces reuse the source tree; apply the patch exactly once.
+  if grep -q "Android FSYNC capability probe: memfd + FUTEX_WAIT_BITSET" "$SRC/server/fsync.c"; then
+    return 0
+  fi
+  test -f "$patch_file" || { echo "missing Android FSYNC patch: $patch_file" >&2; exit 1; }
+  command -v patch >/dev/null 2>&1 || { echo "patch utility is required" >&2; exit 1; }
+  patch --batch --forward -p1 < "$patch_file"
+  grep -q "Android FSYNC capability probe: memfd + FUTEX_WAIT_BITSET" "$SRC/server/fsync.c" || {
+    echo "Android FSYNC capability patch was not applied" >&2
+    exit 1
+  }
+}
+
 build() {
   mkdir -p "$OUT"
   ccache_start
   trap 'status=$?; ccache_finish "$status" || true; exit "$status"' EXIT
+  apply_android_fsync_probe_patch
   generate
   local want have=""
   want="$(configure_fingerprint)"

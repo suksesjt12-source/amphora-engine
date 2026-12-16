@@ -7,7 +7,7 @@ description: |
 
 sources:
 - kind: local
-  path: scripts/wine.sh
+  path: scripts
 
 config:
   target: /opt/amphora/scripts

@@ -1,0 +1,29 @@
+--- a/server/fsync.c
++++ b/server/fsync.c
+@@ -70,13 +70,27 @@
+ int fsync_check_support(void)
+ {
+ #if defined(__ANDROID__)
++    /* Android FSYNC capability probe: memfd + FUTEX_WAIT_BITSET.
++     * The Android multi-wait implementation uses FUTEX_WAIT_BITSET on a
++     * shared waiter table instead of futex_waitv. Do not advertise FSYNC
++     * unless this exact futex operation is allowed by the device kernel
++     * and the app's seccomp policy. A mismatched expected value must return
++     * EAGAIN immediately; EPERM/ENOSYS/EINVAL mean the path is unavailable. */
+     const char *env = getenv( "WINEFSYNC" );
+     const char *no_fsync = getenv( "PROTON_NO_FSYNC" );
+     int fd;
++    int futex_word = 1;
+ 
+     if (!env || !atoi( env )) return 0;
+     if (no_fsync && atoi( no_fsync )) return 0;
+     if ((fd = create_memfd( "wine-fsync-probe" )) == -1) return 0;
+     close( fd );
+-    return 1;
++    errno = 0;
++    if (syscall( __NR_futex, &futex_word, 9 /* FUTEX_WAIT_BITSET */,
++                 0, NULL, NULL, 0xffffffffu /* FUTEX_BITSET_MATCH_ANY */ ) == -1 &&
++        errno == EAGAIN)
++        return 1;
++    return 0;
+ #elif defined(__linux__)
