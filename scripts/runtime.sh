@@ -102,7 +102,7 @@ cat > "$STAGE/share/fex-emu/Config.json" <<'JSON'
         "VectorTSOEnabled": "0",
         "MemcpySetTSOEnabled": "0",
         "HalfBarrierTSOEnabled": "1",
-        "MaxInst": "5000",
+        "MaxInst": "${FEX_MAX_INST}",
         "Multiblock": "1"
     },
     "AppOverrides": {
@@ -375,6 +375,7 @@ commit12="$(printf '%s' "$WINE_COMMIT" | cut -c1-12)"
 : "${FOSSILIZE_COMMIT:?amphora-fossilize.env has no FOSSILIZE_COMMIT}" "${FOSSILIZE_PATCHES:?amphora-fossilize.env has no FOSSILIZE_PATCHES}"
 # shellcheck source=/dev/null
 . "$FONTS_ROOT/amphora-fonts.env"
+FEX_MAX_INST=5000
 : "${FONTS_VERSION:?amphora-fonts.env has no FONTS_VERSION}" "${FONTS_HASH:?amphora-fonts.env has no FONTS_HASH}"
 # shellcheck source=/dev/null
 . "$FONTS_ROOT/amphora-cjk-fonts.env"
@@ -382,8 +383,8 @@ commit12="$(printf '%s' "$WINE_COMMIT" | cut -c1-12)"
 # A release is named after its archive and recipes pin it by name and hash, so
 # the name must change with anything that changes the content.
 syslibs_hash="$( ( cd "$STAGE/lib" && LC_ALL=C sha256sum "${syslibs[@]}" "${gst_plugins[@]}" ) | sha256sum | cut -c1-8 )"
-graphics="$(printf 'fex=%s+%s\ndxvk=%s+%s+%s\nvkd3d-proton=%s+%s\nmesa=%s+%s\nwrapper=%s\nmesa-wgl=%s+%s\nfossilize=%s+%s\nfonts=%s+%s\ncjk-fonts=%s+%s\nsyslibs=%s\npe-strip=all\narchive=tar.xz\n' \
-  "$FEX_COMMIT" "$FEX_PATCHES" "$DXVK_COMMIT" "$DXVK_PATCHES" "${DXVK_SCRIPT:-none}" "$VKD3D_COMMIT" "${VKD3D_SCRIPT:-none}" "$MESA_VERSION" "$MESA_PATCHES" "$WRAPPER_COMMIT" "$MESA_WGL_VERSION" "$MESA_WGL_SCRIPT" \
+graphics="$(printf 'fex=%s+%s+max-inst=%s\ndxvk=%s+%s+%s\nvkd3d-proton=%s+%s\nmesa=%s+%s\nwrapper=%s\nmesa-wgl=%s+%s\nfossilize=%s+%s\nfonts=%s+%s\ncjk-fonts=%s+%s\nsyslibs=%s\npe-strip=all\narchive=tar.xz\n' \
+  "$FEX_COMMIT" "$FEX_PATCHES" "$FEX_MAX_INST" "$DXVK_COMMIT" "$DXVK_PATCHES" "${DXVK_SCRIPT:-none}" "$VKD3D_COMMIT" "${VKD3D_SCRIPT:-none}" "$MESA_VERSION" "$MESA_PATCHES" "$WRAPPER_COMMIT" "$MESA_WGL_VERSION" "$MESA_WGL_SCRIPT" \
   "$FOSSILIZE_COMMIT" "$FOSSILIZE_PATCHES" \
   "$FONTS_VERSION" "$FONTS_HASH" "$CJK_FONTS_VERSION" "$CJK_FONTS_HASH" "$syslibs_hash" |
   sha256sum | cut -c1-8)"
