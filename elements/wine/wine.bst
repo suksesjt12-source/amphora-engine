@@ -43,9 +43,9 @@ sandbox:
 
 sources:
 - kind: git
-  url: amphora:proton-wine.git
-  track: amphora/exp-11.0-20261123b
-  ref: a780ff92860300953636fa23059f17ed0ba161a9
+  url: https://github.com/suksesjt12-source/proton-wine.git
+  track: exp/borderless-game-window
+  ref: 4fa0390a42536baa35c53a342203187696cb3cfc
   checkout-submodules: false
 
 environment:
