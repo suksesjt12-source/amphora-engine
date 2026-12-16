@@ -146,14 +146,13 @@ def main() -> int:
     if ffmpeg_tar != f"ffmpeg:ffmpeg-{ffmpeg_ver}.tar.xz" and not ffmpeg_tar.endswith(f"/ffmpeg-{ffmpeg_ver}.tar.xz"):
         errors.append(f"libs/ffmpeg.bst: source {ffmpeg_tar} does not match runtime.bst FFMPEG_VERSION {ffmpeg_ver}")
 
-    # Wine upstream tag vs wine.bst track branch suffix (e.g. experimental-11.0-20261123b <-> amphora/exp-11.0-20261123b).
+    # Keep the upstream Wine version label separate from the fork branch used by BuildStream.
     if len(git) == 1:
-        wine_tag = str(runtime["environment"]["WINE_UPSTREAM_TAG"])
         wine_track = str(git[0].get("track", ""))
-        expected_suffix = wine_tag.removeprefix("experimental-")
-        if not wine_track.endswith(expected_suffix):
+        pinned_track = str(runtime["environment"].get("WINE_TRACK", ""))
+        if not pinned_track or wine_track != pinned_track:
             errors.append(
-                f"Wine tag: runtime.bst WINE_UPSTREAM_TAG {wine_tag} does not match wine/wine.bst track {wine_track}"
+                f"Wine track: wine/wine.bst track {wine_track} != runtime.bst WINE_TRACK {pinned_track}"
             )
 
     # Snapshot prefix shared between build.yml and ci/cache/pull-ci.sh.
