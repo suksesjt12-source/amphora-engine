@@ -1,0 +1,57 @@
+name: Sync runtime release to LauncherZ SDK
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing Amphora Engine release tag to sync
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: launcherz-runtime-sync
+  cancel-in-progress: false
+
+jobs:
+  update-sdk-recipe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Engine
+        uses: actions/checkout@v4
+
+      - name: Download published runtime metadata
+        env:
+          GH_TOKEN: ${ github.token ${
+          GH_REPO: ${ github.repository ${
+          RELEASE_TAG: ${ github.event.release.tag_name || inputs.tag ${
+        run: |
+          set -euo pipefail
+          test -n "$RELEASE_TAG"
+          mkdir -p "$RUNNER_TEMP/runtime"
+          gh release download "$RELEASE_TAG" --repo "$GH_REPO" --pattern runtime.env --dir "$RUNNER_TEMP/runtime"
+          test -s "$RUNNER_TEMP/runtime/runtime.env"
+
+      - name: Update the LauncherZ Amphora SDK recipe
+        env:
+          AMPHORA_PR_TOKEN: ${ secrets.LAUNCHERZ_SDK_TOKEN ${
+          ENGINE_REPO: ${ github.repository ${
+          ENGINE_SHA: ${ github.sha ${
+          ENGINE_RUN_ID: ${ github.run_id ${
+        run: |
+          set -euo pipefail
+          if [ -z "$AMPHORA_PR_TOKEN" ]; then
+            echo "::error::Set LAUNCHERZ_SDK_TOKEN in amphora-engine. It needs Contents: Read and write on suksesjt12-source/amphora."
+            exit 1
+          fi
+          python3 ci/open-recipe-pr.py \
+            --runtime-env "$RUNNER_TEMP/runtime/runtime.env" \
+            --target-repo suksesjt12-source/amphora \
+            --base-branch main \
+            --engine-repo "$ENGINE_REPO" \
+            --engine-sha "$ENGINE_SHA" \
+            --run-id "$ENGINE_RUN_ID"
