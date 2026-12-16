@@ -71,10 +71,10 @@ environment:
   OUTPUT_DIR: "%{install-root}/artifacts"
   # Must match the git source ref of wine/wine.bst (BuildStream strips .git,
   # so the build cannot ask). ci/lint/check-pins.py enforces it.
-  WINE_COMMIT: a780ff92860300953636fa23059f17ed0ba161a9
+  WINE_COMMIT: 4fa0390a42536baa35c53a342203187696cb3cfc
   WINE_UPSTREAM_TAG: experimental-11.0-20261123b
   # Bump when the local Android Wine patch stack changes; runtime releases are immutable.
-  WINE_PATCHSET: android-fsync-probe1
+  WINE_PATCHSET: android-borderless-window1
   GSTREAMER_VERSION: "1.26.1"
   FFMPEG_VERSION: "7.1.1"
 
