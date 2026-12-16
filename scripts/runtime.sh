@@ -102,7 +102,7 @@ cat > "$STAGE/share/fex-emu/Config.json" <<'JSON'
         "VectorTSOEnabled": "0",
         "MemcpySetTSOEnabled": "0",
         "HalfBarrierTSOEnabled": "1",
-        "MaxInst": "500",
+        "MaxInst": "5000",
         "Multiblock": "1"
     },
     "AppOverrides": {
