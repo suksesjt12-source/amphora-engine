@@ -41,7 +41,7 @@
 set -euo pipefail
 
 : "${WINE_ROOT:?}" "${FEX_ROOT:?}" "${DXVK_ROOT:?}" "${VKD3D_ROOT:?}" "${TURNIP_ROOT:?}" "${WRAPPER_ROOT:?}" "${MESA_WGL_ROOT:?}" "${FOSSILIZE_ROOT:?}" "${FONTS_ROOT:?}" "${TARGET_SYSROOT:?}" "${OUTPUT_DIR:?}" "${ANDROID_NDK_HOME:?}" "${LLVM_MINGW_ROOT:?}"
-: "${WINE_COMMIT:?}" "${WINE_UPSTREAM_TAG:?}" "${TARGET_TRIPLE:?}" "${GSTREAMER_VERSION:?}" "${FFMPEG_VERSION:?}"
+: "${WINE_COMMIT:?}" "${WINE_UPSTREAM_TAG:?}" "${WINE_PATCHSET:?}" "${TARGET_TRIPLE:?}" "${GSTREAMER_VERSION:?}" "${FFMPEG_VERSION:?}"
 # Everything in the archive is built for this API level, so it is the floor.
 min_sdk="${TARGET_TRIPLE##*android}"
 
@@ -387,7 +387,7 @@ graphics="$(printf 'fex=%s+%s\ndxvk=%s+%s+%s\nvkd3d-proton=%s+%s\nmesa=%s+%s\nwr
   "$FOSSILIZE_COMMIT" "$FOSSILIZE_PATCHES" \
   "$FONTS_VERSION" "$FONTS_HASH" "$CJK_FONTS_VERSION" "$CJK_FONTS_HASH" "$syslibs_hash" |
   sha256sum | cut -c1-8)"
-name="amphora-wine-${version}-${commit12}-fex-$(printf '%s' "$FEX_COMMIT" | cut -c1-7)-gfx-${graphics}"
+name="amphora-wine-${version}-${commit12}-wp-${WINE_PATCHSET}-fex-$(printf '%s' "$FEX_COMMIT" | cut -c1-7)-gfx-${graphics}"
 
 # The DLLs of a Direct3D implementation as a JSON list of names.
 dll_names() {
@@ -475,6 +475,7 @@ RUNTIME_FILES=$files
 RUNTIME_BYTES=$bytes
 WINE_VERSION=$version
 WINE_COMMIT=$WINE_COMMIT
+WINE_PATCHSET=$WINE_PATCHSET
 FEX_VERSION=$FEX_VERSION
 FEX_COMMIT=$FEX_COMMIT
 DXVK_VERSION=$DXVK_VERSION
