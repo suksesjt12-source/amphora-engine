@@ -32,11 +32,6 @@ depends:
 - filename: tools/ccache.bst
   type: build
 
-# Per-compile cache: Wine compiles through ccache in a directory that starts
-# empty in every sandbox. scripts/wine.sh restores it from buildbox-casd's CAS
-# through this socket before the build and stores it back afterwards
-# (scripts/ccache-cas.py), next to the element artifacts; CI carries it between
-# runs in its cache snapshot. docs/CACHE.md.
 sandbox:
   remote-apis-socket:
     path: /tmp/reapi.sock
@@ -45,8 +40,8 @@ sandbox:
 sources:
 - kind: git
   url: https://github.com/suksesjt12-source/proton-wine.git
-  track: fix/client-surface-borderless-from-default
-  ref: c56689147c6a83186f8535384e678716c869cbd3
+  track: fix/borderless-nonclient-view-lifecycle
+  ref: 03c8eb1506f94de2b9d97c729bba33e833a4a775
   checkout-submodules: false
 
 environment:
@@ -55,14 +50,11 @@ environment:
   LLVM_MINGW_ROOT: /opt/llvm-mingw
   TARGET_SYSROOT: /opt/android-sysroot
   HOST_FREETYPE: /opt/host-freetype
-  # Host tools built in the tools tree (sfnt2fon) run during the target build.
   LD_LIBRARY_PATH: /opt/host-freetype/lib
   WINE_PREFIX: /opt/wine
   INSTALL_ROOT: "%{install-root}"
   JOBS: "%{max-jobs}"
 
-# Parallelism differs per machine (CI runner, dev VM) and does not change the
-# output; keep it out of the cache key so CI's artifact is reused locally.
 environment-nocache:
 - JOBS
 
