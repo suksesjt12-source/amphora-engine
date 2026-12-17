@@ -9,7 +9,7 @@ name: build
 
 on:
   push:
-    branches: [main]
+    branches: [main, integration/use-personal-wine-fork]
     paths:
     - "elements/**"
     - "!elements/mesa/lavapipe.bst"
@@ -397,7 +397,7 @@ jobs:
     # PR builds are test-only: publish a separate prerelease so a test SDK branch
     # can pin an immutable URL without changing the stable runtime recipe.
     - name: Publish test Release
-      if: github.event_name == 'pull_request' && steps.build.outcome == 'success'
+      if: github.ref == 'refs/heads/integration/use-personal-wine-fork' && steps.build.outcome == 'success'
       id: publish-test
       env:
         GH_TOKEN: ${{ github.token }}
