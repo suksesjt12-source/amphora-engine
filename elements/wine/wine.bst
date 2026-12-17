@@ -2,8 +2,9 @@ kind: manual
 
 description: |
   Wine for the Amphora engine: Valve Proton Experimental
-  (experimental-11.0-20261123b, 4c5e47d409a8) plus Amphora's Android patch
-  stack from amphora-build/proton-wine. Unix side aarch64 Bionic (API 30,
+  (experimental-11.0-20261123b) plus the Android borderless-window patch
+  stack maintained in suksesjt12-source/proton-wine. Unix side aarch64 Bionic
+  (API 30,
   16 KB pages); PE side aarch64 + arm64ec (ARM64X) + i386.
 
   The artifact is the unstripped install tree under /opt/wine;
@@ -43,9 +44,9 @@ sandbox:
 
 sources:
 - kind: git
-  url: amphora:proton-wine.git
-  track: amphora/exp-11.0-20261123b
-  ref: a780ff92860300953636fa23059f17ed0ba161a9
+  url: https://github.com/suksesjt12-source/proton-wine.git
+  track: exp/borderless-game-window
+  ref: e9edfe250c3ac4f83e9e165ac744e5ac7504a5b5
   checkout-submodules: false
 
 environment:

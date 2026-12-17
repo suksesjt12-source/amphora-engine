@@ -9,7 +9,7 @@ name: build
 
 on:
   push:
-    branches: [main]
+    branches: [main, integration/use-personal-wine-fork]
     paths:
     - "elements/**"
     - "!elements/mesa/lavapipe.bst"
@@ -276,7 +276,7 @@ jobs:
           xargs -0 -r grep -h -e 'ccache stats:' -e 'ccache-cas:' || true)"
         if [ -n "$summary" ]; then
           # Logs are not in the snapshot: these lines are from this run's Wine build.
-          echo "$summary" | sed 's/^/::notice::/'
+          while IFS= read -r line; do printf '::notice::%s\\n' "$line"; done <<< "$summary"
           { echo '```text'; echo "$summary"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
         fi
         rm -rf out
@@ -392,6 +392,42 @@ jobs:
         else
           gh release create "$RUNTIME_NAME" --target "$GITHUB_SHA" --title "$RUNTIME_NAME" \
             --notes "$notes" "${files[@]}"
+        fi
+
+    # PR builds are test-only: publish a separate prerelease so a test SDK branch
+    # can pin an immutable URL without changing the stable runtime recipe.
+    - name: Publish test Release
+      if: github.ref == 'refs/heads/integration/use-personal-wine-fork' && steps.build.outcome == 'success'
+      id: publish-test
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+      run: |
+        set -euo pipefail
+        tag="test-${RUNTIME_NAME}"
+        notes="TEST ONLY — not a stable Amphora runtime.
+
+        Wine ${WINE_VERSION}, suksesjt12-source/proton-wine@${WINE_COMMIT}
+        Patchset: ${WINE_PATCHSET}
+        ${FEX_VERSION}, DXVK ${DXVK_VERSION}, vkd3d-proton ${VKD3D_VERSION}, Mesa ${MESA_VERSION}
+        Built from PR commit ${GITHUB_SHA}. sha256 ${RUNTIME_SHA256}, ${RUNTIME_FILES} files, ${RUNTIME_BYTES} bytes unpacked."
+        files=(out/runtime/artifacts/*)
+        if gh release view "$tag" >/dev/null 2>&1; then
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          existing_sha=""
+          if gh release download "$tag" --pattern runtime.env --dir "$tmp" >/dev/null 2>&1; then
+            existing_sha="$(sed -n 's/^RUNTIME_SHA256=//p' "$tmp/runtime.env" | head -n 1)"
+          fi
+          if [ "$existing_sha" = "$RUNTIME_SHA256" ]; then
+            echo "Test release $tag already has matching SHA-256; skipping."
+          else
+            echo "::error::Test release $tag exists with a different or unknown SHA-256; refusing to overwrite."
+            exit 1
+          fi
+        else
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" \
+            --notes "$notes" --prerelease "${files[@]}"
         fi
 
     # After publishing, sync the pinned runtime recipe directly to the Amphora SDK fork

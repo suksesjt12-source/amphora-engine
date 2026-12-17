@@ -4,6 +4,7 @@ description: |
   Device runtime archive for the Amphora SDK: the engine Wine, FEX, DXVK,
   vkd3d-proton, Turnip and FreeType, stripped, with amphora-runtime.json.
   Output under /artifacts:
+  Integration build validation: personal Proton-Wine fork pin is intentional.
   amphora-wine-<version>-<commit12>-fex-<commit7>-gfx-<graphics8>.tar.xz,
   its .sha256 and runtime.env.
 
@@ -71,10 +72,12 @@ environment:
   OUTPUT_DIR: "%{install-root}/artifacts"
   # Must match the git source ref of wine/wine.bst (BuildStream strips .git,
   # so the build cannot ask). ci/lint/check-pins.py enforces it.
-  WINE_COMMIT: a780ff92860300953636fa23059f17ed0ba161a9
+  # Test-only PR releases are published after a successful runtime build.
+  WINE_COMMIT: e9edfe250c3ac4f83e9e165ac744e5ac7504a5b5
   WINE_UPSTREAM_TAG: experimental-11.0-20261123b
+  WINE_TRACK: exp/borderless-game-window
   # Bump when the local Android Wine patch stack changes; runtime releases are immutable.
-  WINE_PATCHSET: android-fsync-probe1
+  WINE_PATCHSET: android-borderless-window2
   GSTREAMER_VERSION: "1.26.1"
   FFMPEG_VERSION: "7.1.1"
 
