@@ -20,6 +20,10 @@ jobs:
         with:
           ref: ${{ github.sha }}
 
+      - name: Validate build workflow with actionlint
+        run: |
+          go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7 .github/workflows/build.yml
+
       - name: Report runner and revision
         shell: bash
         run: |
