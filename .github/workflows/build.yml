@@ -1,4 +1,6 @@
-# Build the device runtime archive (runtime.bst) and, on main, publish it as a
+# Build the device runtime archive (runtime.bst); main publishes stable releases,
+# while the owned-borderless test branch publishes immutable test prereleases.
+# PR #5 non-client view lifecycle fix is validated and packaged on this test branch.
 # GitHub Release named after the archive
 # (amphora-wine-<version>-<commit12>-fex-<commit7>-gfx-<graphics8>).
 # The name changes with the Wine or FEX commit and with the DXVK, vkd3d-proton
@@ -9,7 +11,7 @@ name: build
 
 on:
   push:
-    branches: [main, integration/use-personal-wine-fork]
+    branches: [main, integration/use-personal-wine-fork, test/owned-borderless-window]
     paths:
     - "elements/**"
     - "!elements/mesa/lavapipe.bst"
@@ -394,10 +396,10 @@ jobs:
             --notes "$notes" "${files[@]}"
         fi
 
-    # PR builds are test-only: publish a separate prerelease so a test SDK branch
+    # Isolated test-branch pushes and PR builds publish a separate prerelease so a test SDK branch
     # can pin an immutable URL without changing the stable runtime recipe.
     - name: Publish test Release
-      if: github.ref == 'refs/heads/integration/use-personal-wine-fork' && steps.build.outcome == 'success'
+      if: (github.ref == 'refs/heads/integration/use-personal-wine-fork' || github.ref == 'refs/heads/test/owned-borderless-window') && steps.build.outcome == 'success'
       id: publish-test
       env:
         GH_TOKEN: ${{ github.token }}
