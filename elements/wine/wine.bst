@@ -45,8 +45,8 @@ sandbox:
 sources:
 - kind: git
   url: https://github.com/suksesjt12-source/proton-wine.git
-  track: exp/borderless-game-window
-  ref: e9edfe250c3ac4f83e9e165ac744e5ac7504a5b5
+  track: fix/borderless-owned-game-window
+  ref: 37a7b35ed649cd3deeafa3b8d569c79c27285379
   checkout-submodules: false
 
 environment:
