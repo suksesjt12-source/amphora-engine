@@ -4,6 +4,7 @@ description: |
   Device runtime archive for the Amphora SDK: the engine Wine, FEX, DXVK,
   vkd3d-proton, Turnip and FreeType, stripped, with amphora-runtime.json.
   Output under /artifacts:
+  Integration build validation: personal Proton-Wine fork pin is intentional.
   amphora-wine-<version>-<commit12>-fex-<commit7>-gfx-<graphics8>.tar.xz,
   its .sha256 and runtime.env.
 
