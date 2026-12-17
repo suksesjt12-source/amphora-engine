@@ -73,11 +73,11 @@ environment:
   # Must match the git source ref of wine/wine.bst (BuildStream strips .git,
   # so the build cannot ask). ci/lint/check-pins.py enforces it.
   # Test-only PR releases are published after a successful runtime build.
-  WINE_COMMIT: 2bb78de3cc817827b956f9051fc5d4455f8c239c
+  WINE_COMMIT: a799e6af7fe98008bf8a73733bef22f208414728
   WINE_UPSTREAM_TAG: experimental-11.0-20261123b
   WINE_TRACK: fix/borderless-owned-game-window
   # Bump when the local Android Wine patch stack changes; runtime releases are immutable.
-  WINE_PATCHSET: android-owned-borderless-window3
+  WINE_PATCHSET: android-owned-borderless-window4
   GSTREAMER_VERSION: "1.26.1"
   FFMPEG_VERSION: "7.1.1"
 
