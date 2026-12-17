@@ -45,8 +45,8 @@ sandbox:
 sources:
 - kind: git
   url: https://github.com/suksesjt12-source/proton-wine.git
-  track: fix/window-border-only
-  ref: 148840b6eae0cf2d181d2edb47c5942faada9a65
+  track: fix/client-surface-borderless-from-default
+  ref: c56689147c6a83186f8535384e678716c869cbd3
   checkout-submodules: false
 
 environment:
