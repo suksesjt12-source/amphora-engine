@@ -395,7 +395,7 @@ jobs:
             --notes "$notes" "${files[@]}"
         fi
 
-    # PR builds are test-only: publish a separate prerelease so a test SDK branch
+    # Isolated test-branch pushes and PR builds publish a separate prerelease so a test SDK branch
     # can pin an immutable URL without changing the stable runtime recipe.
     - name: Publish test Release
       if: (github.ref == 'refs/heads/integration/use-personal-wine-fork' || github.ref == 'refs/heads/test/owned-borderless-window') && steps.build.outcome == 'success'
