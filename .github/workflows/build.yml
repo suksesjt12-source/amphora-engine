@@ -276,7 +276,7 @@ jobs:
           xargs -0 -r grep -h -e 'ccache stats:' -e 'ccache-cas:' || true)"
         if [ -n "$summary" ]; then
           # Logs are not in the snapshot: these lines are from this run's Wine build.
-          echo "$summary" | sed 's/^/::notice::/'
+          while IFS= read -r line; do printf '::notice::%s\\n' "$line"; done <<< "$summary"
           { echo '```text'; echo "$summary"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
         fi
         rm -rf out
