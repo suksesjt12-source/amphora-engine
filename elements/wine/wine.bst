@@ -40,8 +40,8 @@ sandbox:
 sources:
 - kind: git
   url: https://github.com/suksesjt12-source/proton-wine.git
-  track: fix/borderless-nonclient-view-lifecycle
-  ref: 03c8eb1506f94de2b9d97c729bba33e833a4a775
+  track: fix/borderless-root-client-surface
+  ref: 6b25479f04b124b25f946012828698930bc9cc04
   checkout-submodules: false
 
 environment:
