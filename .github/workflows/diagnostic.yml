@@ -1,0 +1,34 @@
+name: Integration Branch Diagnostic
+
+on:
+  push:
+    branches:
+      - integration/use-personal-wine-fork
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic:
+    name: Verify Actions scheduling
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Report runner and revision
+        shell: bash
+        run: |
+          echo "event=${GITHUB_EVENT_NAME}"
+          echo "ref=${GITHUB_REF}"
+          echo "sha=${GITHUB_SHA}"
+          echo "runner=${RUNNER_OS}"
+          git status --short
+          git log -1 --oneline
+          test -f elements/wine/wine.bst
+          test -f elements/runtime.bst
+          echo "DIAGNOSTIC_OK"
