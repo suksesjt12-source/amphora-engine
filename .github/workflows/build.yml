@@ -407,10 +407,10 @@ jobs:
         tag="test-${RUNTIME_NAME}"
         notes="TEST ONLY — not a stable Amphora runtime.
 
-Wine ${WINE_VERSION}, suksesjt12-source/proton-wine@${WINE_COMMIT}
-Patchset: ${WINE_PATCHSET}
-${FEX_VERSION}, DXVK ${DXVK_VERSION}, vkd3d-proton ${VKD3D_VERSION}, Mesa ${MESA_VERSION}
-Built from PR commit ${GITHUB_SHA}. sha256 ${RUNTIME_SHA256}, ${RUNTIME_FILES} files, ${RUNTIME_BYTES} bytes unpacked."
+        Wine ${WINE_VERSION}, suksesjt12-source/proton-wine@${WINE_COMMIT}
+        Patchset: ${WINE_PATCHSET}
+        ${FEX_VERSION}, DXVK ${DXVK_VERSION}, vkd3d-proton ${VKD3D_VERSION}, Mesa ${MESA_VERSION}
+        Built from PR commit ${GITHUB_SHA}. sha256 ${RUNTIME_SHA256}, ${RUNTIME_FILES} files, ${RUNTIME_BYTES} bytes unpacked."
         files=(out/runtime/artifacts/*)
         if gh release view "$tag" >/dev/null 2>&1; then
           tmp="$(mktemp -d)"
