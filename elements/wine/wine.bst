@@ -44,7 +44,7 @@ sandbox:
 sources:
 - kind: git
   url: https://github.com/suksesjt12-source/proton-wine.git
-  track: fix/screen-mailbox-backpressure
+  track: feature/presentmode-exp-11.0-20261123b
   ref: 5ac922573f6bf5a63bce6d0d00d57e6bf882588f
   checkout-submodules: false
 
