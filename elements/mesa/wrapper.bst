@@ -21,7 +21,7 @@ sources:
 - kind: git
   url: https://github.com/suksesjt12-source/wrapper-bionic.git
   track: sync/upstream-vulkan-compat-2026-12-18
-  ref: aff44d2b87260e52611e15a7f73fa73130b01a90
+  ref: d7497a7fb276427e67e02c3575118177232c7396
   checkout-submodules: false
 - kind: local
   path: scripts/wrapper.sh
@@ -34,7 +34,7 @@ environment:
   INSTALL_ROOT: "%{install-root}"
   JOBS: "%{max-jobs}"
   # Checked against the git source ref by ci/lint/check-pins.py.
-  WRAPPER_COMMIT: aff44d2b87260e52611e15a7f73fa73130b01a90
+  WRAPPER_COMMIT: d7497a7fb276427e67e02c3575118177232c7396
 
 environment-nocache:
 - JOBS
