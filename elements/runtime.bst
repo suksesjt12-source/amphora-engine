@@ -72,7 +72,7 @@ environment:
   # Must match the git source ref of wine/wine.bst (BuildStream strips .git,
   # so the build cannot ask). ci/lint/check-pins.py enforces it.
   WINE_COMMIT: fde3a2d84e260155c8b9a17580d4ce5fb55664ca
-  WINE_UPSTREAM_TAG: experimental-11.0-20261123b
+  WINE_UPSTREAM_TAG: feature/android-evdev-gamepad-events
   # Bump when the local Android Wine patch stack changes; runtime releases are immutable.
   WINE_PATCHSET: android-fsync-probe1
   GSTREAMER_VERSION: "1.26.1"
