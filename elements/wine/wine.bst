@@ -43,9 +43,9 @@ sandbox:
 
 sources:
 - kind: git
-  url: amphora:proton-wine.git
-  track: amphora/exp-11.0-20261123b
-  ref: a780ff92860300953636fa23059f17ed0ba161a9
+  url: https://github.com/suksesjt12-source/proton-wine.git
+  track: amphora/mailbox-present-default
+  ref: af7e6eb48f21f4e5967a961d01916911c47cbe9a
   checkout-submodules: false
 
 environment:
