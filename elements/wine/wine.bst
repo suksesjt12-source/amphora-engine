@@ -44,7 +44,7 @@ sandbox:
 sources:
 - kind: git
   url: https://github.com/suksesjt12-source/proton-wine.git
-  track: feature/android-present-mode-override
+  track: feature/presentmode-exp-11.0-20261123b
   ref: 2bd2a4a6180697d36732f2c10720f2ba3f05e731
   checkout-submodules: false
 
