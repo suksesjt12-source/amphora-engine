@@ -45,7 +45,7 @@ sources:
 - kind: git
   url: https://github.com/suksesjt12-source/proton-wine.git
   track: feature/android-evdev-gamepad-events
-  ref: fde3a2d84e260155c8b9a17580d4ce5fb55664ca
+  ref: 97518b2fafc751eee7efe8144842e05adec9e552
   checkout-submodules: false
 
 environment:
