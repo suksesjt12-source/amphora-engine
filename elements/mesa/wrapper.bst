@@ -1,15 +1,18 @@
 kind: manual
 
 description: |
-  Vulkan-on-Vulkan Android HAL wrapper (libvulkan_wrapper.so) for non-Turnip
-  GPUs (Mali, PowerVR, Xclipse, unsupported Adreno). Built from
-  amphora-build/wrapper-bionic as a standalone Bionic HAL module exporting
-  only HMI and vk_icdGetInstanceProcAddr (-Wl,-Bsymbolic + version script):
-  delegates execution to the device's vendor /system/lib64/libvulkan.so while
-  providing 32-bit WoW64 VK_EXT_map_memory_placed (dma-heap), GPU BCn->ASTC
-  transcoding, DXVK 3.1.1 extensions (depthClipEnable, load_store_op_none,
-  maintenance5/6, Vulkan 1.1->1.3 core13 lowering), and a persistent
-  disk-backed VkPipelineCache.
+  GameNative/Mesa Vulkan wrapper built in Amphora's Android Bionic HAL
+  profile for non-Turnip GPUs (Mali, PowerVR, Xclipse, unsupported Adreno).
+  The build exports the Android HAL entry points expected by Wine and
+  delegates execution to the device's vendor Vulkan driver. It retains the
+  wrapper's Vulkan compatibility, extension filtering, memory-aware pipeline
+  compilation, and persistent pipeline-cache behavior.
+
+  Important: the standalone build-wrapper-gamenative.sh package is not a
+  drop-in artifact for Amphora. It configures platforms=x11, undefines
+  __ANDROID__, and packages an ICD plus AdrenoTools hooks. Amphora instead
+  builds platforms=android and installs libvulkan_wrapper.so as a HAL module.
+  Do not replace this profile with the standalone X11 archive.
 
   The artifact is /opt/wrapper/lib/libvulkan_wrapper.so, unstripped.
 
