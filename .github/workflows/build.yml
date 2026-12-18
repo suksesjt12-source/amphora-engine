@@ -371,7 +371,8 @@ jobs:
         (github.ref == 'refs/heads/main' && github.event_name != 'schedule') ||
         (github.event_name == 'pull_request' &&
          github.event.pull_request.head.repo.full_name == github.repository &&
-         github.head_ref == 'feature/android-present-mode-runtime-2026-12-18')
+         (github.head_ref == 'feature/android-present-mode-runtime-2026-12-18' ||
+          github.head_ref == 'feature/evdev-gamepad-runtime'))
       env:
         GH_TOKEN: ${{ github.token }}
         GH_REPO: ${{ github.repository }}
@@ -379,7 +380,7 @@ jobs:
         notes="Wine ${WINE_VERSION}, suksesjt12-source/proton-wine@${WINE_COMMIT}
         ${FEX_VERSION}, DXVK ${DXVK_VERSION}, vkd3d-proton ${VKD3D_VERSION}, Mesa ${MESA_VERSION}
         Built from ${GITHUB_SHA}. sha256 ${RUNTIME_SHA256}, ${RUNTIME_FILES} files, ${RUNTIME_BYTES} bytes unpacked.
-        Test prerelease for Amphora Engine PR #7; Mali device validation is still required."
+        Test prerelease for the Amphora Engine gamepad event-bridge change; Mali device validation is still required."
         files=(out/runtime/artifacts/*)
         RELEASE_TAG="$RUNTIME_NAME"
         RELEASE_ARGS=()

@@ -44,8 +44,8 @@ sandbox:
 sources:
 - kind: git
   url: https://github.com/suksesjt12-source/proton-wine.git
-  track: feature/presentmode-exp-11.0-20261123b
-  ref: 5ac922573f6bf5a63bce6d0d00d57e6bf882588f
+  track: feature/android-evdev-gamepad-events
+  ref: 97518b2fafc751eee7efe8144842e05adec9e552
   checkout-submodules: false
 
 environment:
