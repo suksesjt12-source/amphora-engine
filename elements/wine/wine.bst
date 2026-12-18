@@ -45,7 +45,7 @@ sources:
 - kind: git
   url: https://github.com/suksesjt12-source/proton-wine.git
   track: amphora/mailbox-present-default
-  ref: af7e6eb48f21f4e5967a961d01916911c47cbe9a
+  ref: 2bdc37ff2144e664a688187cbe2b1177ee05e388
   checkout-submodules: false
 
 environment:
