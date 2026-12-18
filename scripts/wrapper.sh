@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Build wrapper-bionic, Amphora's standalone Bionic Android Vulkan HAL wrapper
-# for non-Turnip GPUs (element mesa/wrapper.bst).
+# Build the GameNative/Mesa Vulkan wrapper in Amphora's Android HAL profile.
+# Do NOT use wrapper-bionic/.github/scripts/build-wrapper-gamenative.sh here:
+# that standalone package targets X11 and emits an ICD + AdrenoTools bundle,
+# while Amphora/Wine loads a Bionic Android HAL module from lib/.
 #
 #   wrapper.sh build     configure and build libvulkan_wrapper.so
 #   wrapper.sh install   install into $INSTALL_ROOT$WRAPPER_PREFIX and check ELF hygiene
@@ -10,6 +12,11 @@ set -euo pipefail
 : "${WRAPPER_PREFIX:?BuildStream must provide WRAPPER_PREFIX}"
 : "${WRAPPER_COMMIT:?BuildStream must provide WRAPPER_COMMIT}"
 TARGET="${TARGET_TRIPLE:?BuildStream must provide TARGET_TRIPLE}"
+
+case "$TARGET" in
+  aarch64-linux-android[0-9]*) ;;
+  *) echo "wrapper requires an Android ARM64 target, got: $TARGET" >&2; exit 2 ;;
+esac
 
 SRC="$PWD"
 OUT="$SRC/_amphora"

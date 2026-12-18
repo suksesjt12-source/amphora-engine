@@ -43,9 +43,9 @@ sandbox:
 
 sources:
 - kind: git
-  url: amphora:proton-wine.git
-  track: amphora/exp-11.0-20261123b
-  ref: a780ff92860300953636fa23059f17ed0ba161a9
+  url: https://github.com/suksesjt12-source/proton-wine.git
+  track: feature/presentmode-exp-11.0-20261123b
+  ref: 5ac922573f6bf5a63bce6d0d00d57e6bf882588f
   checkout-submodules: false
 
 environment:

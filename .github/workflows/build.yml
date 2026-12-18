@@ -367,31 +367,42 @@ jobs:
 
     - name: Publish Release
       id: publish
-      if: github.ref == 'refs/heads/main' && github.event_name != 'schedule'
+      if: >-
+        (github.ref == 'refs/heads/main' && github.event_name != 'schedule') ||
+        (github.event_name == 'pull_request' &&
+         github.event.pull_request.head.repo.full_name == github.repository &&
+         github.head_ref == 'feature/android-present-mode-runtime-2026-12-18')
       env:
         GH_TOKEN: ${{ github.token }}
         GH_REPO: ${{ github.repository }}
       run: |
-        notes="Wine ${WINE_VERSION}, amphora-build/proton-wine@${WINE_COMMIT}
-        ${FEX_VERSION}, DXVK ${DXVK_VERSION}, vkd3d-proton ${VKD3D_VERSION}, Mesa ${MESA_VERSION} (Turnip)
-        Built from ${GITHUB_SHA}. sha256 ${RUNTIME_SHA256}, ${RUNTIME_FILES} files, ${RUNTIME_BYTES} bytes unpacked."
+        notes="Wine ${WINE_VERSION}, suksesjt12-source/proton-wine@${WINE_COMMIT}
+        ${FEX_VERSION}, DXVK ${DXVK_VERSION}, vkd3d-proton ${VKD3D_VERSION}, Mesa ${MESA_VERSION}
+        Built from ${GITHUB_SHA}. sha256 ${RUNTIME_SHA256}, ${RUNTIME_FILES} files, ${RUNTIME_BYTES} bytes unpacked.
+        Test prerelease for Amphora Engine PR #7; Mali device validation is still required."
         files=(out/runtime/artifacts/*)
-        if gh release view "$RUNTIME_NAME" >/dev/null 2>&1; then
+        RELEASE_TAG="$RUNTIME_NAME"
+        RELEASE_ARGS=()
+        if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+          RELEASE_TAG="test-$RUNTIME_NAME"
+          RELEASE_ARGS+=(--prerelease)
+        fi
+        if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
           tmp="$(mktemp -d)"
           trap 'rm -rf "$tmp"' EXIT
           existing_sha=""
-          if gh release download "$RUNTIME_NAME" --pattern runtime.env --dir "$tmp" >/dev/null 2>&1; then
+          if gh release download "$RELEASE_TAG" --pattern runtime.env --dir "$tmp" >/dev/null 2>&1; then
             existing_sha="$(sed -n 's/^RUNTIME_SHA256=//p' "$tmp/runtime.env" | head -n 1)"
           fi
           if [ -n "$existing_sha" ] && [ "$existing_sha" = "$RUNTIME_SHA256" ]; then
-            echo "Release $RUNTIME_NAME already published with matching sha256 ($RUNTIME_SHA256); skipping upload."
+            echo "Release $RELEASE_TAG already published with matching sha256 ($RUNTIME_SHA256); skipping upload."
           else
-            echo "::error::Release $RUNTIME_NAME already exists with sha256 '${existing_sha:-unknown}', refusing to overwrite with '$RUNTIME_SHA256'." >&2
+            echo "::error::Release $RELEASE_TAG already exists with sha256 '${existing_sha:-unknown}', refusing to overwrite with '$RUNTIME_SHA256'." >&2
             exit 1
           fi
         else
-          gh release create "$RUNTIME_NAME" --target "$GITHUB_SHA" --title "$RUNTIME_NAME" \
-            --notes "$notes" "${files[@]}"
+          gh release create "$RELEASE_TAG" --target "$GITHUB_SHA" --title "$RELEASE_TAG" \
+            --notes "$notes" "${RELEASE_ARGS[@]}" "${files[@]}"
         fi
 
     # After publishing, sync the pinned runtime recipe directly to the Amphora SDK fork
