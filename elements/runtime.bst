@@ -71,8 +71,8 @@ environment:
   OUTPUT_DIR: "%{install-root}/artifacts"
   # Must match the git source ref of wine/wine.bst (BuildStream strips .git,
   # so the build cannot ask). ci/lint/check-pins.py enforces it.
-  WINE_COMMIT: 5ac922573f6bf5a63bce6d0d00d57e6bf882588f
-  WINE_UPSTREAM_TAG: experimental-11.0-20261123b
+  WINE_COMMIT: 4c6805d157db094e9fb835e673e526a5dd0ad2bc
+  WINE_UPSTREAM_TAG: feature/android-evdev-gamepad-events
   # Bump when the local Android Wine patch stack changes; runtime releases are immutable.
   WINE_PATCHSET: android-fsync-probe1
   GSTREAMER_VERSION: "1.26.1"
